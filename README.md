@@ -54,8 +54,8 @@ Local preview: `npx serve public`. Opening files with `file://` works for readin
    (`PUBLIC_WEB_URL`) and the URLs in this README. The pages themselves use relative links.
 2. **Contact addresses.** `support@getbibs.app` and `privacy@getbibs.app` must exist and receive mail
    before submission; store reviewers do write to them. See "Contact addresses".
-3. **Store badges.** `index.html` and `en/index.html` show "coming soon" badges. Once the listings
-   are live, replace them with the official Apple / Google badge artwork linked to the listings.
+3. **Store badges.** The landing, join and invite pages link to both listings. The badges are custom; Apple and
+   Google ask for their official artwork, so consider replacing them.
 4. **`.well-known` placeholders.** Fill in the Apple Team ID and the Android signing-key
    fingerprint (see "Universal links / App Links").
 5. **Service providers.** API hosting, file storage (S3-compatible) and the email (SMTP) provider

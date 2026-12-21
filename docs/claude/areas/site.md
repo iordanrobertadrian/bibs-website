@@ -6,7 +6,7 @@ Code: `public/**`
 
 | Page | Purpose |
 |---|---|
-| `/`, `/en/` | landing, with "coming soon" store badges and the pricing text |
+| `/`, `/en/` | landing, with links to both stores and the pricing text |
 | `/privacy/`, `/terms/`, `/delete-account/`, `/support/`, `/child-safety/` (+ `/en/...`) | required by the stores; their URLs are registered there and in the app config |
 | `/join/?c=CODE` (+ `/en/join/`) | team join code; `join.js` shows it and links to `bibs://join?c=...` |
 | `/invite/<token>`, `/reset-password`, `/verify-email` | links from BIBS emails when the app does not open; `open-in-app.js` points the button at `bibs://<same path>`. Romanian with one English line, no `/en/` version |
@@ -25,6 +25,7 @@ On a phone with the app installed, iOS and Android open the app and these pages 
   JavaScript. Change both.
 - The pages describe a free beta with paid plans later. The same facts are in the landing page, Support and Terms, in both
   languages. The 30-day trial must match the API's `TRIAL_DAYS`.
+- Store links (App Store `id6829212274`, Google Play `app.bibs.mobile`) are on the landing and join pages (RO + EN) and on the invite page. Change them everywhere.
 - A new public page also goes in `sitemap.xml`. Email and join pages do not.
 
 ## Traps
