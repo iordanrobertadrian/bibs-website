@@ -1,0 +1,16 @@
+{
+  "templateVersion": "1.0.0",
+  "project": "bibs-website",
+  "docsDir": "docs/claude",
+  "commit": { "noDiacritics": true, "pattern": "" },
+  "push": "ask",
+  "codeRoots": ["public/**"],
+  "ignore": ["public/assets/{fonts,screens}/**", "public/**/*.{png,jpg,webp}"],
+  "areas": [
+    { "name": "deployment", "code": ["public/_headers", "public/_redirects"], "docs": ["docs/claude/DEPLOYMENT.md"] },
+    { "name": "site", "code": ["public/**"], "docs": ["docs/claude/areas/site.md"] }
+  ],
+  "secretAllow": [],
+  "staleAfterCommits": 5,
+  "maxDocKb": 15
+}

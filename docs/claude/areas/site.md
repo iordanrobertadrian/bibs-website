@@ -1,0 +1,34 @@
+# Site
+
+Code: `public/**`
+
+## What it does
+
+| Page | Purpose |
+|---|---|
+| `/`, `/en/` | landing, with "coming soon" store badges and the pricing text |
+| `/privacy/`, `/terms/`, `/delete-account/`, `/support/`, `/child-safety/` (+ `/en/...`) | required by the stores; their URLs are registered there and in the app config |
+| `/join/?c=CODE` (+ `/en/join/`) | team join code; `join.js` shows it and links to `bibs://join?c=...` |
+| `/invite/<token>`, `/reset-password`, `/verify-email` | links from BIBS emails when the app does not open; `open-in-app.js` points the button at `bibs://<same path>`. Romanian with one English line, no `/en/` version |
+| `404.html` | not found; `link-fallback.js` still offers the app if an app link lands here |
+
+On a phone with the app installed, iOS and Android open the app and these pages never load.
+
+## Rules and contracts
+
+- Shared by three repos: paths `/invite/*`, `/join`, `/reset-password`, `/verify-email` and the scheme `bibs://`.
+  A new link type needs: the API (link), the app (route + `app.json`), `apple-app-site-association`, a page here, `_headers`.
+- `join.js` accepts exactly 8 characters from the API's code alphabet. If the alphabet changes there, change it here.
+- Tokens and codes: these pages are `noindex` (email pages also `no-referrer`), in the HTML and in `_headers`.
+  Tokens are only placed in the link: never displayed, logged or sent.
+- Contact addresses: `assets/config.js` fills `data-email` elements, and the HTML repeats the address for visitors without
+  JavaScript. Change both.
+- The pages describe a free beta with paid plans later. The same facts are in the landing page, Support and Terms, in both
+  languages. The 30-day trial must match the API's `TRIAL_DAYS`.
+- A new public page also goes in `sitemap.xml`. Email and join pages do not.
+
+## Traps
+
+- Legal and landing pages use relative links; email, join and 404 pages use root-relative ones, because their depth varies.
+- Fonts are subsets of the latin alphabet: check that a new special character displays.
+- Parts of `README.md` are older than the code: it says email links land on `404.html` and that `assetlinks.json` still has a placeholder.

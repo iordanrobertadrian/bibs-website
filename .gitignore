@@ -3,3 +3,8 @@ node_modules/
 Thumbs.db
 .wrangler/
 .netlify/
+
+# Claude Code: personal settings and temporary worktrees (the rest of .claude is shared)
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
