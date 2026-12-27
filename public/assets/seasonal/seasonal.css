@@ -1,0 +1,80 @@
+/* Seasonal looks. Loaded by seasonal.js only while one is on; every rule hangs on html[data-season].
+   Decoration only: nothing here changes text, buttons or statuses. Colours mirror
+   bibs-app/src/theme/seasonal/seasonal-themes.ts and the drawings come from its art/ folder. */
+[data-season="christmas"] {
+  --s-glow: 214, 69, 90; --s-dark: .24; --s-light: .12; --s-line: #d6455a, #28dc7b;
+  --s-logo: url("christmas-logo.svg"); --s-motifs: url("christmas-motifs.svg");
+}
+[data-season="new-year"] {
+  --s-glow: 226, 160, 43; --s-dark: .22; --s-light: .14; --s-line: #ffe7a3, #e2a02b;
+  --s-logo: url("new-year-logo.svg"); --s-motifs: url("new-year-motifs.svg");
+}
+[data-season="easter"] {
+  --s-glow: 242, 169, 191; --s-dark: .18; --s-light: .2; --s-line: #f7b9cb, #bfe3c8;
+  --s-logo: url("easter-logo.svg"); --s-motifs: url("easter-motifs.svg");
+}
+[data-season="halloween"] {
+  --s-glow: 138, 91, 219; --s-dark: .26; --s-light: .12; --s-line: #8a5bdb, #ee8a3b;
+  --s-logo: url("halloween-logo.svg"); --s-motifs: url("halloween-motifs.svg");
+}
+[data-season] body { --s-strength: var(--s-light); }
+[data-season] body.landing { --s-strength: var(--s-dark); }
+@media (prefers-color-scheme: dark) {
+  [data-season] body { --s-strength: var(--s-dark); }
+}
+
+@keyframes season-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* The logo. The drawings use the icon's own 256 px grid with 100 px of room around it. */
+[data-season] .logo, [data-season] .mark { position: relative; isolation: isolate; --mark: 32px; }
+[data-season] .mark { --mark: 76px; }
+[data-season] .logo::before, [data-season] .mark::before {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  width: calc(var(--mark) * 1.78125); height: calc(var(--mark) * 1.78125);
+  left: calc(var(--mark) * -.390625); top: calc(50% - var(--mark) * .890625);
+  background: var(--s-logo) center / contain no-repeat;
+  animation: season-in .5s ease both;
+}
+/* Bunny ears rise from behind the icon. */
+[data-season="easter"] .logo::before, [data-season="easter"] .mark::before { z-index: -1; }
+
+/* Narrow join header: room for the hat, which the top of the screen would cut. */
+@media (max-width: 440px) { [data-season] header.site .wrap { padding-top: 14px; } }
+
+/* The hairline under the header. */
+[data-season] header.site::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--s-line)); opacity: .8;
+  animation: season-in .5s ease both;
+}
+
+/* The light at the top of the page, and the motifs around the phones. */
+[data-season] .hero-x, [data-season] body:not(.landing) main {
+  background: radial-gradient(640px 420px at 12% 0, rgba(var(--s-glow), var(--s-strength)), transparent 72%) no-repeat;
+}
+[data-season] .stage::before {
+  content: ""; position: absolute; inset: -56px -64px -40px; z-index: 0; pointer-events: none;
+  background:
+    var(--s-motifs) 14% 0 / 124px no-repeat,
+    var(--s-motifs) 100% 34% / 104px no-repeat,
+    var(--s-motifs) 4% 100% / 116px no-repeat,
+    var(--s-motifs) 96% 92% / 92px no-repeat;
+  animation: season-in .8s ease both;
+}
+
+/* The wish. */
+[data-season] .hero-x { padding-top: 24px; }
+[data-season] body:not(.landing) main { padding-top: 24px; }
+.season-greeting {
+  display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 14px; margin: 0 0 28px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: linear-gradient(120deg, rgba(var(--s-glow), .2), rgba(var(--s-glow), .05)), var(--surface);
+  animation: season-in .5s ease both;
+}
+.season-greeting img { flex: none; width: 48px; height: 48px; }
+.season-greeting p { margin: 0; min-width: 0; line-height: 1.45; }
+.season-greeting strong { display: block; font-weight: 700; }
+.season-greeting span { display: block; color: var(--muted); font-size: 14.5px; }
+@media (min-width: 981px) {
+  .hero-x .season-greeting { width: fit-content; }
+}

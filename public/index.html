@@ -23,6 +23,8 @@
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://api.getbibs.app" crossorigin>
+<script src="assets/seasonal.js" defer></script>
 <link rel="canonical" href="https://getbibs.app/">
 <link rel="alternate" hreflang="ro" href="https://getbibs.app/">
 <link rel="alternate" hreflang="en" href="https://getbibs.app/en/">
@@ -43,7 +45,7 @@
 </div></header>
 
 <main id="main">
-<section class="hero-x"><div class="wrap-wide hero-grid">
+<section class="hero-x"><div class="wrap-wide" data-season-greeting></div><div class="wrap-wide hero-grid">
   <div class="hero-copy">
     <span class="eyebrow"><span class="dot"></span>Beta gratuit &middot; iOS si Android</span>
     <h1>Fotbalul cu prietenii, <span class="grad">fara haos pe grup.</span></h1>
@@ -180,7 +182,7 @@
 
 <section class="section" id="descarca"><div class="wrap-wide">
   <div class="cta-band">
-    <img src="assets/icon-160.webp" alt="Iconita BIBS" width="76" height="76" loading="lazy">
+    <span class="mark"><img src="assets/icon-160.webp" alt="Iconita BIBS" width="76" height="76" loading="lazy"></span>
     <h2>Meciul de saptamana asta<br>se organizeaza singur.</h2>
     <p>Descarca BIBS din App Store sau Google Play. Acum, in beta, este gratuit.</p>
     <div class="badges">

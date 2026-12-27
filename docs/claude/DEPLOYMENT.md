@@ -6,7 +6,7 @@
 
 - No build command. `README.md` "Deploy" describes the Cloudflare Pages setup with the Git repo connected, so assume that
   **a push to `main` publishes the site**. The dashboard settings are not recorded in the repo.
-- `public/_headers`: security headers, CSP, JSON type for `.well-known`, `noindex` for token pages.
+- `public/_headers`: security headers, CSP (`connect-src` allows the BIBS API, for the seasonal look), JSON type for `.well-known`, `noindex` for token pages.
 - `public/_redirects`: serves `/invite/<token>` from `/invite/` with status 200, so the token stays in the address.
 - Both files work on Cloudflare Pages and Netlify, not on GitHub Pages.
 

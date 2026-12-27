@@ -397,6 +397,7 @@ footer.site a:hover { color: var(--text); text-decoration: underline; }
   background: radial-gradient(60% 120% at 50% 0%, rgba(40, 220, 123, .3), transparent 70%), var(--surface);
   border: 1px solid rgba(40, 220, 123, .25);
 }
+.cta-band .mark { display: inline-block; line-height: 0; }
 .cta-band img { width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 20px 50px -10px rgba(40, 220, 123, .55); }
 .cta-band h2 { font-family: var(--display); font-size: clamp(32px, 4.8vw, 56px); letter-spacing: -.035em; line-height: 1.05; margin: 24px 0 14px; font-weight: 800; }
 .cta-band p { color: var(--muted); font-size: 18px; margin: 0 auto 30px; max-width: 520px; }

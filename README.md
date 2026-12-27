@@ -2,7 +2,7 @@
 
 Public website for the BIBS app: landing page plus the legal and support pages required by the
 App Store and Google Play. Plain HTML, one stylesheet and three small scripts. No build step, no
-cookies, no trackers, no external requests (fonts are self-hosted, no CDN).
+cookies, no trackers, no third-party requests (fonts are self-hosted, no CDN; the landing and join pages ask the BIBS API which seasonal look is on).
 
 Publisher and data controller: **IORDAN ROBERT-ADRIAN PERSOANA FIZICA AUTORIZATA** (CIF 51961705,
 Nr. Reg. Com. F202501276007, Strada Baia de Arama, Nr. 1, Bl. B2, Corp B2, Etaj 5, Ap. 28,

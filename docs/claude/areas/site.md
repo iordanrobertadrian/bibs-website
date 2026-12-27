@@ -14,6 +14,19 @@ Code: `public/**`
 
 On a phone with the app installed, iOS and Android open the app and these pages never load.
 
+### Seasonal look
+The landing and join pages (RO + EN) wear the look BIBS staff switch on in the app: `none`, `christmas`, `new-year`, `easter`,
+`halloween`. `assets/seasonal.js` reads `seasonalTheme` from `https://api.getbibs.app/api/v1/app-config` at each page load. With a known
+look it loads `assets/seasonal/seasonal.css`, sets `data-season` on `<html>` and puts the wish in `[data-season-greeting]`. With `none`,
+an unknown value, an error or no answer in 3 s, the page stays plain and loads nothing more. Legal, support and email pages are never seasonal.
+
+- Preview, on localhost only: `?season=christmas`. Localhost gets no answer from the production API (CORS), so without it the page is plain.
+- Needs `https://getbibs.app` in the API's `CORS_ORIGINS` and the API host in `connect-src` (`_headers`).
+- Nothing is stored in the browser: the site promises no cookies.
+- Wishes, colours and drawings are copies from `../bibs-app` (`src/i18n/{ro,en}/seasonal.ts`, `src/theme/seasonal/`). A new look or a
+  changed wish is made in both. A new look here: `WISHES`, a colour block in `seasonal.css` and three SVGs (logo, emblem, motifs). In `*-logo.svg` the drawing
+  is placed on the square icon (256 x 256, with 100 of room around it), not on the B as in the app.
+
 ## Rules and contracts
 
 - Shared by three repos: paths `/invite/*`, `/join`, `/reset-password`, `/verify-email` and the scheme `bibs://`.

@@ -22,6 +22,8 @@
 <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://api.getbibs.app" crossorigin>
+<script src="../assets/seasonal.js" defer></script>
 <link rel="canonical" href="https://getbibs.app/en/">
 <link rel="alternate" hreflang="ro" href="https://getbibs.app/">
 <link rel="alternate" hreflang="en" href="https://getbibs.app/en/">
@@ -42,7 +44,7 @@
 </div></header>
 
 <main id="main">
-<section class="hero-x"><div class="wrap-wide hero-grid">
+<section class="hero-x"><div class="wrap-wide" data-season-greeting></div><div class="wrap-wide hero-grid">
   <div class="hero-copy">
     <span class="eyebrow"><span class="dot"></span>Free beta &middot; iOS and Android</span>
     <h1>Football with your mates, <span class="grad">minus the chaos.</span></h1>
@@ -179,7 +181,7 @@
 
 <section class="section" id="download"><div class="wrap-wide">
   <div class="cta-band">
-    <img src="../assets/icon-160.webp" alt="BIBS icon" width="76" height="76" loading="lazy">
+    <span class="mark"><img src="../assets/icon-160.webp" alt="BIBS icon" width="76" height="76" loading="lazy"></span>
     <h2>This week's game<br>organises itself.</h2>
     <p>Get BIBS on the App Store or Google Play. It is free during the beta.</p>
     <div class="badges">
