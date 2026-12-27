@@ -27,7 +27,9 @@ an unknown value, an error or no answer in 3 s, the page stays plain and loads n
   changed wish is made in both. A new look here: `WISHES`, a colour block in `seasonal.css` and three SVGs (logo, emblem, motifs). In `*-logo.svg` the drawing
   is placed on the square icon (256 x 256, with 100 of room around it), not on the B as in the app. Hats are tilted to sit flush on its rounded
   corner: check them at 76 px, where a gap shows.
-- Browsers keep files from `assets/` for 4 hours, so a changed drawing reaches returning visitors late. Switching the look does not wait.
+- Browsers keep files from `assets/` for 4 hours, but always ask for the page: a returning visitor gets the new page with the old files.
+  So the landing and join pages load `style.css` and `seasonal.js` with `?v=N`, and `seasonal.js` passes it on to its files. After
+  a change to any of them, raise N in the four pages and in the `url()`s of `seasonal.css`. Switching the look needs none of this.
 
 ## Rules and contracts
 

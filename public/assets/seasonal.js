@@ -33,6 +33,8 @@
   var script = document.currentScript;
   if (!script || !window.fetch) return;
   var folder = script.src.replace(/seasonal\.js.*$/, 'seasonal/');
+  // The page's ?v= goes on to the files loaded from here, so a new version replaces them all at once.
+  var version = (script.src.match(/\?v=\d+$/) || [''])[0];
 
   function line(tag, text) {
     var el = document.createElement(tag);
@@ -45,7 +47,7 @@
     if (!slot) return;
     var wish = WISHES[season][root.lang === 'en' ? 'en' : 'ro'];
     var emblem = document.createElement('img');
-    emblem.src = folder + season + '-emblem.svg';
+    emblem.src = folder + season + '-emblem.svg' + version;
     emblem.alt = '';
     emblem.width = 48;
     emblem.height = 48;
@@ -63,7 +65,7 @@
     if (typeof season !== 'string' || !Object.prototype.hasOwnProperty.call(WISHES, season)) return;
     var styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = folder + 'seasonal.css';
+    styles.href = folder + 'seasonal.css' + version;
     // Only once the styles are in: the page never shows an unstyled greeting.
     styles.onload = function () {
       root.setAttribute('data-season', season);

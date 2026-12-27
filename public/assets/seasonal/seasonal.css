@@ -3,19 +3,19 @@
    bibs-app/src/theme/seasonal/seasonal-themes.ts and the drawings come from its art/ folder. */
 [data-season="christmas"] {
   --s-glow: 214, 69, 90; --s-dark: .24; --s-light: .12; --s-line: #d6455a, #28dc7b;
-  --s-logo: url("christmas-logo.svg"); --s-motifs: url("christmas-motifs.svg");
+  --s-logo: url("christmas-logo.svg?v=2"); --s-motifs: url("christmas-motifs.svg?v=2");
 }
 [data-season="new-year"] {
   --s-glow: 226, 160, 43; --s-dark: .22; --s-light: .14; --s-line: #ffe7a3, #e2a02b;
-  --s-logo: url("new-year-logo.svg"); --s-motifs: url("new-year-motifs.svg");
+  --s-logo: url("new-year-logo.svg?v=2"); --s-motifs: url("new-year-motifs.svg?v=2");
 }
 [data-season="easter"] {
   --s-glow: 242, 169, 191; --s-dark: .18; --s-light: .2; --s-line: #f7b9cb, #bfe3c8;
-  --s-logo: url("easter-logo.svg"); --s-motifs: url("easter-motifs.svg");
+  --s-logo: url("easter-logo.svg?v=2"); --s-motifs: url("easter-motifs.svg?v=2");
 }
 [data-season="halloween"] {
   --s-glow: 138, 91, 219; --s-dark: .26; --s-light: .12; --s-line: #8a5bdb, #ee8a3b;
-  --s-logo: url("halloween-logo.svg"); --s-motifs: url("halloween-motifs.svg");
+  --s-logo: url("halloween-logo.svg?v=2"); --s-motifs: url("halloween-motifs.svg?v=2");
 }
 [data-season] body { --s-strength: var(--s-light); }
 [data-season] body.landing { --s-strength: var(--s-dark); }
@@ -27,7 +27,8 @@
 
 /* The logo. The drawings use the icon's own 256 px grid with 100 px of room around it. */
 [data-season] .logo, [data-season] .mark { position: relative; isolation: isolate; --mark: 32px; }
-[data-season] .mark { --mark: 76px; }
+/* The box must be exactly the icon, whatever version of style.css the browser kept. */
+[data-season] .mark { --mark: 76px; display: inline-block; width: 76px; height: 76px; line-height: 0; }
 [data-season] .logo::before, [data-season] .mark::before {
   content: ""; position: absolute; z-index: 1; pointer-events: none;
   width: calc(var(--mark) * 1.78125); height: calc(var(--mark) * 1.78125);
