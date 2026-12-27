@@ -25,7 +25,9 @@ an unknown value, an error or no answer in 3 s, the page stays plain and loads n
 - Nothing is stored in the browser: the site promises no cookies.
 - Wishes, colours and drawings are copies from `../bibs-app` (`src/i18n/{ro,en}/seasonal.ts`, `src/theme/seasonal/`). A new look or a
   changed wish is made in both. A new look here: `WISHES`, a colour block in `seasonal.css` and three SVGs (logo, emblem, motifs). In `*-logo.svg` the drawing
-  is placed on the square icon (256 x 256, with 100 of room around it), not on the B as in the app.
+  is placed on the square icon (256 x 256, with 100 of room around it), not on the B as in the app. Hats are tilted to sit flush on its rounded
+  corner: check them at 76 px, where a gap shows.
+- Browsers keep files from `assets/` for 4 hours, so a changed drawing reaches returning visitors late. Switching the look does not wait.
 
 ## Rules and contracts
 
