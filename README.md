@@ -160,7 +160,7 @@ domain.
 | Marketing URL (optional) | `https://getbibs.app/` |
 | License Agreement | Apple Standard EULA (default). The Terms reference it. Because BIBS sells auto-renewable subscriptions, end the App Store description with `Terms of Use (EULA): https://getbibs.app/terms` and `Privacy Policy: https://getbibs.app/privacy` (Guideline 3.1.2). |
 | User Privacy Choices URL (optional) | `https://getbibs.app/delete-account` |
-| App Review notes | Account deletion: More -> Your profile -> Account. Abuse reporting: More -> Report abuse or a problem. Provide a demo account. |
+| App Review notes | Account deletion: Profile (photo at the top right) -> Account. Abuse reporting: Profile -> Report abuse or a problem. Provide a demo account. |
 
 ### Google Play Console
 

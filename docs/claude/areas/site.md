@@ -25,6 +25,9 @@ On a phone with the app installed, iOS and Android open the app and these pages 
   JavaScript. Change both.
 - The pages describe a free beta with paid plans later. The same facts are in the landing page, Support and Terms, in both
   languages. The 30-day trial must match the API's `TRIAL_DAYS`.
+- Support, delete-account, join, privacy, terms, child-safety and the review notes in `README.md` name places in the app
+  (Profile: account, notifications, join code, reporting a problem; More: leaving or reporting a team). When a screen moves in
+  `../bibs-app`, change them in both languages.
 - Store links (App Store `id6829212274`, Google Play `app.bibs.mobile`) are on the landing and join pages (RO + EN) and on the invite page. Change them everywhere.
 - A new public page also goes in `sitemap.xml`. Email and join pages do not.
 
